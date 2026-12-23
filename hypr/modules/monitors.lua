@@ -20,19 +20,19 @@ hl.monitor({
   scale = "1",
 })
 
--- Default: laptop internal panel anchored at 0x0
+-- Default: external monitor on the LEFT at 0x0 (non-negative coords keep nwg-displays happy!)
 hl.monitor({
-  output = "eDP-1",
+  output = "desc:LG Electronics 24GL600F 0x0003A66F",
   mode = "1920x1080@144",
   position = "0x0",
   scale = "1",
 })
 
--- Default: external monitor to the LEFT of eDP-1
+-- Default: laptop internal panel to the RIGHT of external (auto-centers at 0x0 when unplugged)
 hl.monitor({
-  output = "desc:LG Electronics 24GL600F 0x0003A66F",
+  output = "eDP-1",
   mode = "1920x1080@144",
-  position = "auto-left",
+  position = "auto-right",
   scale = "1",
 })
 

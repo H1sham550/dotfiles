@@ -18,20 +18,30 @@ EXTERNAL_MODE="1920x1080@144"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hypr"
 
 apply_dual() {
-  hyprctl eval "hl.monitor({ output = '$LAPTOP', disabled = false, mode = '$LAPTOP_MODE', position = '0x0', scale = '1' })" >/dev/null
-  hyprctl eval "hl.monitor({ output = '$EXTERNAL', disabled = false, mode = '$EXTERNAL_MODE', position = 'auto-left', scale = '1' })" >/dev/null
+  # Non-negative coords (external 0x0, laptop 1920x0) so nwg-displays shows both monitors!
+  # Move laptop to 1920x0 FIRST, then place external at 0x0 — one atomic eval avoids overlap.
+  hyprctl eval "
+    hl.monitor({ output = '$LAPTOP', disabled = false, mode = '$LAPTOP_MODE', position = '1920x0', scale = '1' })
+    hl.monitor({ output = '$EXTERNAL', disabled = false, mode = '$EXTERNAL_MODE', position = '0x0', scale = '1' })
+  " >/dev/null
   notify-send -t 2500 "Display Mode" "Dual: External (left, 144Hz) + Laptop (right, 144Hz)"
 }
 
 apply_single() {
-  hyprctl eval "hl.monitor({ output = '$LAPTOP', disabled = false, mode = '$LAPTOP_MODE', position = '0x0', scale = '1' })" >/dev/null
-  hyprctl eval "hl.monitor({ output = '$EXTERNAL', disabled = true })" >/dev/null
+  # Disable external FIRST so 0x0 is free before placing laptop there
+  hyprctl eval "
+    hl.monitor({ output = '$EXTERNAL', disabled = true })
+    hl.monitor({ output = '$LAPTOP', disabled = false, mode = '$LAPTOP_MODE', position = '0x0', scale = '1' })
+  " >/dev/null
   notify-send -t 2500 "Display Mode" "Single: Laptop only (144Hz)"
 }
 
 apply_external() {
-  hyprctl eval "hl.monitor({ output = '$EXTERNAL', disabled = false, mode = '$EXTERNAL_MODE', position = '0x0', scale = '1' })" >/dev/null
-  hyprctl eval "hl.monitor({ output = '$LAPTOP', disabled = true })" >/dev/null
+  # Disable laptop FIRST so 0x0 is free before placing external there
+  hyprctl eval "
+    hl.monitor({ output = '$LAPTOP', disabled = true })
+    hl.monitor({ output = '$EXTERNAL', disabled = false, mode = '$EXTERNAL_MODE', position = '0x0', scale = '1' })
+  " >/dev/null
   notify-send -t 2500 "Display Mode" "External only (144Hz)"
 }
 

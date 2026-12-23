@@ -22,7 +22,8 @@ dotfiles/
 ├── yazi/                 # Terminal file manager config & plugins
 ├── Thunar/uca.xml        # Thunar custom right-click actions
 ├── scripts/
-│   ├── display-mode.sh       # dual (LG left @ 144Hz + eDP-1 right @ 144Hz) / single / external
+│   ├── display-mode.sh       # dual / single / external / nwg-displays GUI / reset
+│   ├── keybinds.sh           # Dynamic searchable keybind cheatsheet (SUPER + H)
 │   ├── toggle-clamshell.sh   # Toggle lid close behavior (stay awake docked vs always sleep)
 │   └── wallpaper.sh          # Fast single-pass awww (img/GIF) + mpvpaper (video) + wallust switcher
 └── link.sh               # Symlink manager (with --dry-run & automatic backups)
@@ -48,7 +49,8 @@ dotfiles/
 | `SUPER + ALT + L` | Toggle laptop lid clamshell mode |
 | `SUPER + ALT + B` | Toggle Waybar |
 | `SUPER + SHIFT + R` | Reload Hyprland config |
-| `SUPER + Q` | Close window |
+| `SUPER + Q` / `SUPER + SHIFT + Q` | Close window / force-kill process |
+| `SUPER + H` | Searchable keybind cheatsheet |
 | `SUPER + F` / `SUPER + SHIFT + F` | Maximize / fullscreen |
 | `SUPER + SPACE` | Toggle floating |
 | `SUPER + 1..0` | Switch workspace (`SHIFT` move, `CTRL` move silently) |

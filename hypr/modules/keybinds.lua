@@ -24,6 +24,7 @@ local apps = {
   dock_toggle = "pkill -f '^nwg-dock-hyprland' || nwg-dock-hyprland -p bottom -x -i 32 -g kitty-dropterm -mb 7 -mt 7 -c 'rofi -show drun' &",
   display_mode = home .. "/dotfiles/scripts/display-mode.sh menu",
   clamshell    = home .. "/dotfiles/scripts/toggle-clamshell.sh",
+  keybinds_ui  = home .. "/dotfiles/scripts/keybinds.sh",
 }
 
 local function exec(cmd)
@@ -63,6 +64,7 @@ bind("SUPER + ALT + M", exec(apps.display_mode), { description = "Switch monitor
 bind("SUPER + ALT + L", exec(apps.clamshell), { description = "Toggle lid clamshell mode" })
 bind("SUPER + SHIFT + R", exec("hyprctl reload"), { description = "Reload Hyprland config" })
 bind("SUPER + ALT + B", exec("pkill -x waybar || waybar"), { description = "Toggle Waybar" })
+bind("SUPER + H", exec(apps.keybinds_ui), { description = "Keybind cheatsheet" })
 
 -- Window management
 bind("SUPER + Q", function() hl.dispatch(dsp.window.close()) end, { description = "Close active window" })
