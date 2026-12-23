@@ -24,3 +24,6 @@ else
   echo "1" > "$STATE_FILE"
   notify-send -t 3000 "Lid Behavior" "Clamshell ON: stay awake when external monitor is connected"
 fi
+
+# Refresh Waybar clamshell indicator immediately if running
+pkill -RTMIN+8 waybar 2>/dev/null || true

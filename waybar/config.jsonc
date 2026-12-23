@@ -1,0 +1,203 @@
+// Self-contained Waybar configuration (no KoolDots Modules* includes)
+// Symlinked to ~/.config/waybar/config.jsonc in Phase 4.
+{
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "fixed-center": true,
+  "ipc": true,
+  "spacing": 6,
+  "margin-top": 4,
+  "margin-left": 8,
+  "margin-right": 8,
+
+  "modules-left": [
+    "hyprland/workspaces",
+    "mpris",
+    "tray"
+  ],
+
+  "modules-center": [
+    "hyprland/submap",
+    "clock",
+    "idle_inhibitor"
+  ],
+
+  "modules-right": [
+    "group/system",
+    "custom/clamshell",
+    "backlight",
+    "battery",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "power-profiles-daemon",
+    "custom/notify",
+    "custom/power"
+  ],
+
+  "hyprland/workspaces": {
+    "active-only": false,
+    "all-outputs": true,
+    "show-special": false,
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "persistent-workspaces": {
+      "*": 5
+    },
+    "format": "{icon}",
+    "format-icons": {
+      "active": "<span font='12'>󰮯</span>",
+      "empty": "<span font='8'></span>",
+      "default": "󰊠"
+    }
+  },
+
+  "hyprland/submap": {
+    "format": "󰌌 {}",
+    "tooltip": false
+  },
+
+  "mpris": {
+    "format": "{player_icon} {title}",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "max-length": 28,
+    "player-icons": {
+      "default": "󰝚",
+      "firefox": "󰈹",
+      "chromium": ""
+    },
+    "status-icons": {
+      "paused": "󰏤"
+    }
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "clock": {
+    "format": "{:%a %d %b  %I:%M %p}",
+    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "Idle inhibitor: ON",
+    "tooltip-format-deactivated": "Idle inhibitor: OFF"
+  },
+
+  "group/system": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "cpu",
+      "memory",
+      "temperature"
+    ]
+  },
+
+  "cpu": {
+    "format": "󰻠 {usage}%",
+    "interval": 2
+  },
+
+  "memory": {
+    "format": "󰍛 {percentage}%",
+    "interval": 5
+  },
+
+  "temperature": {
+    "critical-threshold": 80,
+    "format": "󰔏 {temperatureC}°C"
+  },
+
+  "custom/clamshell": {
+    "exec": "bash -c '[[ \"$(cat \"${XDG_STATE_HOME:-$HOME/.local/state}/hypr/clamshell_enabled\" 2>/dev/null)\" == \"1\" ]] && printf \"{\\\"text\\\":\\\"󰌢\\\",\\\"class\\\":\\\"on\\\",\\\"tooltip\\\":\\\"Lid: Clamshell ON (stay awake docked)\\\"}\" || printf \"{\\\"text\\\":\\\"󰒲\\\",\\\"class\\\":\\\"off\\\",\\\"tooltip\\\":\\\"Lid: Always sleep\\\"}\"'",
+    "return-type": "json",
+    "signal": 8,
+    "interval": 30,
+    "on-click": "$HOME/dotfiles/scripts/toggle-clamshell.sh"
+  },
+
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl s +5%",
+    "on-scroll-down": "brightnessctl s 5%-"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 muted",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "on-click": "pavucontrol",
+    "on-click-right": "pamixer -t",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5"
+  },
+
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}",
+    "tooltip-format-ethernet": "{ifname} — {ipaddr}",
+    "on-click": "nm-connection-editor"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}",
+    "format-icons": {
+      "default": "󰗑",
+      "performance": "󰓅",
+      "balanced": "󰾅",
+      "power-saver": "󰌪"
+    }
+  },
+
+  "custom/notify": {
+    "format": "󰂚",
+    "tooltip": false,
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "wlogout"
+  }
+}

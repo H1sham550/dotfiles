@@ -20,6 +20,8 @@ local apps = {
   lock        = "pidof hyprlock || hyprlock",
   powermenu   = "wlogout",
   notify_cc   = "swaync-client -t -sw",
+  overview    = "qs ipc -c overview call overview toggle",
+  dock_toggle = "pkill -f '^nwg-dock-hyprland' || nwg-dock-hyprland -p bottom -x -i 32 -g kitty-dropterm -mb 7 -mt 7 -c 'rofi -show drun -config $HOME/.config/hypr/rofi/config.rasi' &",
   display_mode = home .. "/dotfiles/scripts/display-mode.sh menu",
   clamshell    = home .. "/dotfiles/scripts/toggle-clamshell.sh",
 }
@@ -47,6 +49,8 @@ bind("SUPER + E", exec(apps.files), { description = "File manager" })
 bind("SUPER + SHIFT + E", exec(apps.files_tui), { description = "Terminal file manager (yazi)" })
 bind("SUPER + B", exec(apps.browser), { description = "Default browser" })
 bind("SUPER + Tab", exec(apps.window_list), { description = "Window switcher" })
+bind("SUPER + A", exec(apps.overview), { description = "Desktop overview" })
+bind("CTRL + ALT + D", exec(apps.dock_toggle), { description = "Toggle dock" })
 bind("SUPER + W", exec(apps.wallpaper), { description = "Select wallpaper" })
 bind("SUPER + SHIFT + W", exec(apps.wallpaper_random), { description = "Random wallpaper" })
 bind("SUPER + ALT + V", exec(apps.clipboard), { description = "Clipboard history" })
