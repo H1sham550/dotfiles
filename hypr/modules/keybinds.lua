@@ -37,6 +37,10 @@ end
 
 -- Core apps & menus
 bind("SUPER + Return", exec(apps.terminal), { description = "Open terminal" })
+bind("SUPER + SHIFT + Return", function()
+  hl.exec_cmd('hyprctl clients -j | grep -q \'"class":[[:space:]]*"kitty-dropterm"\' || kitty --class kitty-dropterm')
+  hl.dispatch(dsp.focus({ workspace = "special:dropterm" }))
+end, { description = "Toggle dropdown terminal" })
 bind("SUPER + D", exec(apps.launcher), { description = "App launcher" })
 bind("SUPER + E", exec(apps.files), { description = "File manager" })
 bind("SUPER + B", exec(apps.browser), { description = "Default browser" })

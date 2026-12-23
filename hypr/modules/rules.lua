@@ -12,6 +12,16 @@ local function lrule(rule)
   end
 end
 
+-- Dropdown terminal (replaces KoolDots' 27 KB Dropterminal.sh)
+wrule({
+  name = "dropdown-terminal",
+  match = { class = "^(kitty-dropterm)$" },
+  float = true,
+  size = "(monitor_w*0.75) (monitor_h*0.55)",
+  move = "12.5% 4%",
+  workspace = "special:dropterm silent",
+})
+
 -- Floating utility windows
 wrule({
   name = "float-pavucontrol",
