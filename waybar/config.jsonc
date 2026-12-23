@@ -32,7 +32,7 @@
     "pulseaudio",
     "network",
     "bluetooth",
-    "power-profiles-daemon",
+    "custom/powerprofile",
     "custom/notify",
     "custom/power"
   ],
@@ -164,9 +164,10 @@
     "format-wifi": "󰤨",
     "format-ethernet": "󰈀",
     "format-disconnected": "󰤭",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}",
-    "tooltip-format-ethernet": "{ifname} — {ipaddr}",
-    "on-click": "nm-connection-editor"
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}\nLeft-click: Wi-Fi menu · Right-click: Connection Editor",
+    "tooltip-format-ethernet": "{ifname} — {ipaddr}\nLeft-click: Wi-Fi menu · Right-click: Connection Editor",
+    "on-click": "$HOME/dotfiles/scripts/wifi-menu.sh",
+    "on-click-right": "nm-connection-editor"
   },
 
   "bluetooth": {
@@ -178,15 +179,14 @@
     "on-click": "blueman-manager"
   },
 
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}",
-    "format-icons": {
-      "default": "󰗑",
-      "performance": "󰓅",
-      "balanced": "󰾅",
-      "power-saver": "󰌪"
-    }
+  "custom/powerprofile": {
+    "exec": "$HOME/dotfiles/scripts/damx-profile.sh status",
+    "return-type": "json",
+    "signal": 9,
+    "interval": 10,
+    "on-click": "$HOME/dotfiles/scripts/damx-profile.sh cycle",
+    "on-click-right": "$HOME/dotfiles/scripts/damx-profile.sh menu",
+    "on-click-middle": "DAMX"
   },
 
   "custom/notify": {

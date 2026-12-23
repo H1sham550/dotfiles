@@ -23,13 +23,15 @@ dotfiles/
 ├── Thunar/uca.xml        # Thunar custom right-click actions
 ├── scripts/
 │   ├── audio-switch.sh       # Switch audio output + move active streams (SUPER + ALT + A)
+│   ├── damx-profile.sh       # Real Acer thermal profiles via /var/run/DAMX.sock (Waybar)
 │   ├── display-mode.sh       # dual / single / external / nwg-displays GUI / reset
 │   ├── emoji.sh              # Offline searchable emoji picker (SUPER + ALT + E)
 │   ├── keybinds.sh           # Dynamic searchable keybind cheatsheet (SUPER + H)
 │   ├── ocr.sh                # Region OCR to clipboard via tesseract (SUPER + SHIFT + O)
 │   ├── osd.sh                # Volume & brightness progress OSD notifications
 │   ├── toggle-clamshell.sh   # Toggle lid close behavior (stay awake docked vs always sleep)
-│   └── wallpaper.sh          # Fast single-pass awww (img/GIF) + mpvpaper (video) + wallust switcher
+│   ├── wallpaper.sh          # Fast single-pass awww (img/GIF) + mpvpaper (video) + wallust switcher
+│   └── wifi-menu.sh          # Toggle Wi-Fi, scan & connect via nmcli + rofi (Waybar)
 └── link.sh               # Symlink manager (with --dry-run & automatic backups)
 ```
 

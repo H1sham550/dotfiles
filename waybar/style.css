@@ -33,7 +33,7 @@ tooltip {
 #pulseaudio,
 #network,
 #bluetooth,
-#power-profiles-daemon,
+#custom-powerprofile,
 #custom-notify,
 #custom-power {
   background: alpha(@background, 0.55);
@@ -108,9 +108,20 @@ tooltip {
   padding: 2px 12px;
 }
 
+#custom-powerprofile.balanced-performance,
+#custom-powerprofile.performance {
+  color: @color1;
+}
+
+#custom-powerprofile.low-power,
+#custom-powerprofile.quiet {
+  color: @color2;
+}
+
 #custom-power:hover,
 #custom-notify:hover,
 #custom-clamshell:hover,
+#custom-powerprofile:hover,
 #bluetooth:hover,
 #network:hover,
 #pulseaudio:hover {
