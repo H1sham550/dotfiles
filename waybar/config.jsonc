@@ -3,6 +3,7 @@
 {
   "layer": "top",
   "position": "top",
+  "height": 30,
   "exclusive": true,
   "fixed-center": true,
   "ipc": true,

@@ -62,6 +62,7 @@ bind("CTRL + ALT + P", exec(apps.powermenu), { description = "Power menu" })
 bind("SUPER + ALT + M", exec(apps.display_mode), { description = "Switch monitor layout" })
 bind("SUPER + ALT + L", exec(apps.clamshell), { description = "Toggle lid clamshell mode" })
 bind("SUPER + SHIFT + R", exec("hyprctl reload"), { description = "Reload Hyprland config" })
+bind("SUPER + ALT + B", exec("pkill -x waybar || waybar"), { description = "Toggle Waybar" })
 
 -- Window management
 bind("SUPER + Q", function() hl.dispatch(dsp.window.close()) end, { description = "Close active window" })

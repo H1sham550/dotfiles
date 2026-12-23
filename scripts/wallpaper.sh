@@ -69,8 +69,8 @@ pick_random() {
 apply_colors_and_reload() {
   local palette_source="$1"
 
-  # Single wallust pass using unified config (uses dotfiles config & templates directly)
-  wallust run -s -d "$WALLUST_DIR" -C "$WALLUST_CFG" "$palette_source" >/dev/null 2>&1 || true
+  # Single wallust pass using unified config (uses dotfiles config dir & templates/)
+  wallust run -s -d "$WALLUST_DIR" "$palette_source" >/dev/null 2>&1 || true
 
   # Reload running apps in parallel — no sleep loops, no Refresh.sh double-reload
   (
