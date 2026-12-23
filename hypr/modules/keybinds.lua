@@ -10,6 +10,7 @@ local dsp = hl.dsp
 local apps = {
   terminal    = "kitty",
   files       = "thunar",
+  files_tui   = "kitty -e yazi",
   browser     = "xdg-open https://",
   launcher    = "rofi -show drun -modi drun,filebrowser,run,window -config $HOME/.config/hypr/rofi/config.rasi",
   window_list = "rofi -show window -config $HOME/.config/hypr/rofi/config.rasi",
@@ -43,6 +44,7 @@ bind("SUPER + SHIFT + Return", function()
 end, { description = "Toggle dropdown terminal" })
 bind("SUPER + D", exec(apps.launcher), { description = "App launcher" })
 bind("SUPER + E", exec(apps.files), { description = "File manager" })
+bind("SUPER + SHIFT + E", exec(apps.files_tui), { description = "Terminal file manager (yazi)" })
 bind("SUPER + B", exec(apps.browser), { description = "Default browser" })
 bind("SUPER + Tab", exec(apps.window_list), { description = "Window switcher" })
 bind("SUPER + W", exec(apps.wallpaper), { description = "Select wallpaper" })
