@@ -22,8 +22,12 @@ dotfiles/
 ├── yazi/                 # Terminal file manager config & plugins
 ├── Thunar/uca.xml        # Thunar custom right-click actions
 ├── scripts/
+│   ├── audio-switch.sh       # Switch audio output + move active streams (SUPER + ALT + A)
 │   ├── display-mode.sh       # dual / single / external / nwg-displays GUI / reset
+│   ├── emoji.sh              # Offline searchable emoji picker (SUPER + ALT + E)
 │   ├── keybinds.sh           # Dynamic searchable keybind cheatsheet (SUPER + H)
+│   ├── ocr.sh                # Region OCR to clipboard via tesseract (SUPER + SHIFT + O)
+│   ├── osd.sh                # Volume & brightness progress OSD notifications
 │   ├── toggle-clamshell.sh   # Toggle lid close behavior (stay awake docked vs always sleep)
 │   └── wallpaper.sh          # Fast single-pass awww (img/GIF) + mpvpaper (video) + wallust switcher
 └── link.sh               # Symlink manager (with --dry-run & automatic backups)
@@ -52,8 +56,13 @@ dotfiles/
 | `SUPER + Q` / `SUPER + SHIFT + Q` | Close window / force-kill process |
 | `SUPER + H` | Searchable keybind cheatsheet |
 | `SUPER + F` / `SUPER + SHIFT + F` | Maximize / fullscreen |
-| `SUPER + SPACE` | Toggle floating |
-| `SUPER + 1..0` | Switch workspace (`SHIFT` move, `CTRL` move silently) |
+| `SUPER + SPACE` | Toggle floating (stops tiling) |
+| `SUPER + ALT + P` | Pin floating window across all workspaces |
+| `SUPER + ALT + A` | Switch audio output device |
+| `SUPER + ALT + E` | Emoji picker |
+| `SUPER + SHIFT + O` | OCR screen region to clipboard |
+| `SUPER + ALT + Scroll` / `0` | Zoom in/out / reset zoom |
+| `SUPER + 1..0` | Workspaces (`1–5` external left, `6–10` laptop right) |
 | `SUPER + U` / `SUPER + SHIFT + U` | Scratchpad workspace |
 | `Print` / `SHIFT + Print` / `SUPER + Print` | Screenshot region (swappy) / region (clipboard) / full |
 | `CTRL + ALT + L` / `CTRL + ALT + P` | Lock screen (`hyprlock`) / power menu (`wlogout`) |

@@ -25,6 +25,9 @@ local apps = {
   display_mode = home .. "/dotfiles/scripts/display-mode.sh menu",
   clamshell    = home .. "/dotfiles/scripts/toggle-clamshell.sh",
   keybinds_ui  = home .. "/dotfiles/scripts/keybinds.sh",
+  ocr          = home .. "/dotfiles/scripts/ocr.sh",
+  audio_switch = home .. "/dotfiles/scripts/audio-switch.sh",
+  emoji        = home .. "/dotfiles/scripts/emoji.sh",
 }
 
 local function exec(cmd)
@@ -65,6 +68,9 @@ bind("SUPER + ALT + L", exec(apps.clamshell), { description = "Toggle lid clamsh
 bind("SUPER + SHIFT + R", exec("hyprctl reload"), { description = "Reload Hyprland config" })
 bind("SUPER + ALT + B", exec("pkill -x waybar || waybar"), { description = "Toggle Waybar" })
 bind("SUPER + H", exec(apps.keybinds_ui), { description = "Keybind cheatsheet" })
+bind("SUPER + ALT + A", exec(apps.audio_switch), { description = "Switch audio output" })
+bind("SUPER + ALT + E", exec(apps.emoji), { description = "Emoji picker" })
+bind("SUPER + SHIFT + O", exec(apps.ocr), { description = "OCR region to clipboard" })
 
 -- Window management
 bind("SUPER + Q", function() hl.dispatch(dsp.window.close()) end, { description = "Close active window" })
@@ -72,6 +78,7 @@ bind("SUPER + SHIFT + Q", function() hl.dispatch(dsp.window.kill()) end, { descr
 bind("SUPER + F", function() hl.dispatch(dsp.window.fullscreen({ mode = "maximized" })) end, { description = "Maximize window" })
 bind("SUPER + SHIFT + F", function() hl.dispatch(dsp.window.fullscreen({ mode = "fullscreen" })) end, { description = "Fullscreen window" })
 bind("SUPER + SPACE", function() hl.dispatch(dsp.window.float({ action = "toggle" })) end, { description = "Toggle floating" })
+bind("SUPER + ALT + P", function() hl.dispatch(dsp.window.pin()) end, { description = "Pin floating window across workspaces" })
 bind("SUPER + P", function() hl.dispatch(dsp.window.pseudo()) end, { description = "Toggle pseudo (dwindle)" })
 bind("SUPER + SHIFT + I", function() hl.dispatch(dsp.layout("togglesplit")) end, { description = "Toggle split (dwindle)" })
 
@@ -117,19 +124,31 @@ bind("SUPER + comma", function() hl.dispatch(dsp.focus({ workspace = "e-1" })) e
 bind("SUPER + mouse:272", dsp.window.drag(), { mouse = true })
 bind("SUPER + mouse:273", dsp.window.resize(), { mouse = true })
 
+-- Screen zoom (SUPER + ALT + scroll, SUPER + ALT + 0 to reset)
+local function adjust_zoom(delta)
+  local current = tonumber(hl.get_config("cursor.zoom_factor")) or 1.0
+  local target = current + delta
+  if target < 1.0 then target = 1.0 elseif target > 4.0 then target = 4.0 end
+  hl.config({ cursor = { zoom_factor = target } })
+end
+bind("SUPER + ALT + mouse_up", function() adjust_zoom(0.25) end, { description = "Zoom in" })
+bind("SUPER + ALT + mouse_down", function() adjust_zoom(-0.25) end, { description = "Zoom out" })
+bind("SUPER + ALT + 0", function() hl.config({ cursor = { zoom_factor = 1.0 } }) end, { description = "Reset zoom" })
+
 -- Screenshots (region -> swappy editor, or direct clipboard)
 bind("Print", exec('grim -g "$(slurp)" - | swappy -f -'), { description = "Screenshot region (annotate)" })
 bind("SHIFT + Print", exec('grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot" "Copied region to clipboard"'), { description = "Screenshot region (clipboard)" })
 bind("SUPER + Print", exec('grim - | wl-copy && notify-send "Screenshot" "Copied screen to clipboard"'), { description = "Screenshot full screen" })
 
 -- Audio, media & brightness (locked = works even on lock screen)
-bind("XF86AudioRaiseVolume", exec("pamixer -i 5"), { locked = true, repeating = true })
-bind("XF86AudioLowerVolume", exec("pamixer -d 5"), { locked = true, repeating = true })
-bind("XF86AudioMute", exec("pamixer -t"), { locked = true })
-bind("XF86AudioMicMute", exec("pamixer --default-source -t"), { locked = true })
+local osd = home .. "/dotfiles/scripts/osd.sh "
+bind("XF86AudioRaiseVolume", exec(osd .. "vol-up"), { locked = true, repeating = true })
+bind("XF86AudioLowerVolume", exec(osd .. "vol-down"), { locked = true, repeating = true })
+bind("XF86AudioMute", exec(osd .. "vol-mute"), { locked = true })
+bind("XF86AudioMicMute", exec(osd .. "mic-mute"), { locked = true })
 bind("XF86AudioPlay", exec("playerctl play-pause"), { locked = true })
 bind("XF86AudioPause", exec("playerctl play-pause"), { locked = true })
 bind("XF86AudioNext", exec("playerctl next"), { locked = true })
 bind("XF86AudioPrev", exec("playerctl previous"), { locked = true })
-bind("XF86MonBrightnessUp", exec("brightnessctl s +5%"), { locked = true, repeating = true })
-bind("XF86MonBrightnessDown", exec("brightnessctl s 5%-"), { locked = true, repeating = true })
+bind("XF86MonBrightnessUp", exec(osd .. "bri-up"), { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", exec(osd .. "bri-down"), { locked = true, repeating = true })

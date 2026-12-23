@@ -16,6 +16,7 @@ end
 
 load("env")
 load("monitors")
+load("workspaces")
 load("settings")
 load("decorations")
 load("animations")
