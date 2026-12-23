@@ -77,7 +77,7 @@ waybar rofi swaync kitty awww mpvpaper wallust wlogout quickshell nwg-dock-hyprl
 thunar thunar-archive-plugin thunar-volman tumbler gvfs gvfs-mtp ffmpegthumbnailer yazi
 grim slurp swappy hyprpicker cliphist wl-clipboard
 pipewire wireplumber pipewire-pulse pamixer pavucontrol playerctl brightnessctl ddcutil
-networkmanager network-manager-applet nm-connection-editor bluez blueman power-profiles-daemon
+networkmanager network-manager-applet nm-connection-editor bluez blueman
 obs-studio dkms linux-headers ttf-jetbrains-mono-nerd
 ```
 
@@ -96,7 +96,7 @@ cd ~/dotfiles
 Also enable user & system services as needed:
 ```bash
 systemctl --user enable --now hyprpolkitagent.service pipewire.service wireplumber.service
-sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon sddm
+sudo systemctl enable --now NetworkManager bluetooth sddm
 ```
 
 ## Notes
