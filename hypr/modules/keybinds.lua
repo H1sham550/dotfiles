@@ -1,0 +1,119 @@
+-- Keybindings
+--
+-- Edit the `apps` table below to swap default apps in one place.
+-- Press SUPER+SHIFT+R after editing to reload Hyprland.
+
+local home = os.getenv("HOME") or ""
+local dsp = hl.dsp
+
+-- Default applications (easy to change!)
+local apps = {
+  terminal    = "kitty",
+  files       = "thunar",
+  browser     = "xdg-open https://",
+  launcher    = "rofi -show drun -modi drun,filebrowser,run,window -config $HOME/.config/hypr/rofi/config.rasi",
+  window_list = "rofi -show window -config $HOME/.config/hypr/rofi/config.rasi",
+  wallpaper   = "$HOME/.config/hypr/scripts/WallpaperSelect.sh",
+  clipboard   = "cliphist list | rofi -dmenu -config $HOME/.config/hypr/rofi/config-clipboard.rasi | cliphist decode | wl-copy",
+  lock        = "pidof hyprlock || hyprlock",
+  powermenu   = "wlogout",
+  notify_cc   = "swaync-client -t -sw",
+  display_mode = home .. "/dotfiles/scripts/display-mode.sh menu",
+  clamshell    = home .. "/dotfiles/scripts/toggle-clamshell.sh",
+}
+
+local function exec(cmd)
+  return dsp.exec_cmd(cmd)
+end
+
+local function bind(chord, action, opts)
+  if opts then
+    hl.bind(chord, action, opts)
+  else
+    hl.bind(chord, action)
+  end
+end
+
+-- Core apps & menus
+bind("SUPER + Return", exec(apps.terminal), { description = "Open terminal" })
+bind("SUPER + D", exec(apps.launcher), { description = "App launcher" })
+bind("SUPER + E", exec(apps.files), { description = "File manager" })
+bind("SUPER + B", exec(apps.browser), { description = "Default browser" })
+bind("SUPER + Tab", exec(apps.window_list), { description = "Window switcher" })
+bind("SUPER + W", exec(apps.wallpaper), { description = "Select wallpaper" })
+bind("SUPER + ALT + V", exec(apps.clipboard), { description = "Clipboard history" })
+bind("SUPER + SHIFT + N", exec(apps.notify_cc), { description = "Notification panel" })
+bind("CTRL + ALT + L", exec(apps.lock), { description = "Lock screen" })
+bind("CTRL + ALT + P", exec(apps.powermenu), { description = "Power menu" })
+
+-- Display & laptop controls
+bind("SUPER + ALT + M", exec(apps.display_mode), { description = "Switch monitor layout" })
+bind("SUPER + ALT + L", exec(apps.clamshell), { description = "Toggle lid clamshell mode" })
+bind("SUPER + SHIFT + R", exec("hyprctl reload"), { description = "Reload Hyprland config" })
+
+-- Window management
+bind("SUPER + Q", function() hl.dispatch(dsp.window.close()) end, { description = "Close active window" })
+bind("SUPER + F", function() hl.dispatch(dsp.window.fullscreen({ mode = "maximized" })) end, { description = "Maximize window" })
+bind("SUPER + SHIFT + F", function() hl.dispatch(dsp.window.fullscreen({ mode = "fullscreen" })) end, { description = "Fullscreen window" })
+bind("SUPER + SPACE", function() hl.dispatch(dsp.window.float({ action = "toggle" })) end, { description = "Toggle floating" })
+bind("SUPER + P", function() hl.dispatch(dsp.window.pseudo()) end, { description = "Toggle pseudo (dwindle)" })
+bind("SUPER + SHIFT + I", function() hl.dispatch(dsp.layout("togglesplit")) end, { description = "Toggle split (dwindle)" })
+
+-- Focus movement (arrow keys + vim keys)
+local dirs = {
+  { key = "left",  dir = "left"  },
+  { key = "right", dir = "right" },
+  { key = "up",    dir = "up"    },
+  { key = "down",  dir = "down"  },
+  { key = "h",     dir = "left"  },
+  { key = "l",     dir = "right" },
+  { key = "k",     dir = "up"    },
+  { key = "j",     dir = "down"  },
+}
+for _, d in ipairs(dirs) do
+  bind("SUPER + " .. d.key, function() hl.dispatch(dsp.focus({ direction = d.dir })) end)
+end
+
+-- Move windows (SUPER + CTRL + arrows)
+for _, d in ipairs({ "left", "right", "up", "down" }) do
+  bind("SUPER + CTRL + " .. d, function() hl.dispatch(dsp.window.move({ direction = d })) end)
+end
+
+-- Workspaces 1–10 (switch, move, move silently)
+for i = 1, 10 do
+  local key = (i == 10) and "0" or tostring(i)
+  bind("SUPER + " .. key, function() hl.dispatch(dsp.focus({ workspace = i })) end)
+  bind("SUPER + SHIFT + " .. key, function() hl.dispatch(dsp.window.move({ workspace = i })) end)
+  bind("SUPER + CTRL + " .. key, function() hl.dispatch(dsp.window.move({ workspace = i, follow = false })) end)
+end
+
+-- Special workspace (scratchpad)
+bind("SUPER + U", function() hl.dispatch(dsp.focus({ workspace = "special" })) end)
+bind("SUPER + SHIFT + U", function() hl.dispatch(dsp.window.move({ workspace = "special" })) end)
+
+-- Scroll through workspaces
+bind("SUPER + mouse_down", function() hl.dispatch(dsp.focus({ workspace = "e+1" })) end)
+bind("SUPER + mouse_up", function() hl.dispatch(dsp.focus({ workspace = "e-1" })) end)
+bind("SUPER + period", function() hl.dispatch(dsp.focus({ workspace = "e+1" })) end)
+bind("SUPER + comma", function() hl.dispatch(dsp.focus({ workspace = "e-1" })) end)
+
+-- Mouse drag move / resize
+bind("SUPER + mouse:272", function() hl.dispatch(dsp.window.move()) end, { mouse = true })
+bind("SUPER + mouse:273", function() hl.dispatch(dsp.window.resize()) end, { mouse = true })
+
+-- Screenshots (region -> swappy editor, or direct clipboard)
+bind("Print", exec('grim -g "$(slurp)" - | swappy -f -'), { description = "Screenshot region (annotate)" })
+bind("SHIFT + Print", exec('grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot" "Copied region to clipboard"'), { description = "Screenshot region (clipboard)" })
+bind("SUPER + Print", exec('grim - | wl-copy && notify-send "Screenshot" "Copied screen to clipboard"'), { description = "Screenshot full screen" })
+
+-- Audio, media & brightness (locked = works even on lock screen)
+bind("XF86AudioRaiseVolume", exec("pamixer -i 5"), { locked = true, repeating = true })
+bind("XF86AudioLowerVolume", exec("pamixer -d 5"), { locked = true, repeating = true })
+bind("XF86AudioMute", exec("pamixer -t"), { locked = true })
+bind("XF86AudioMicMute", exec("pamixer --default-source -t"), { locked = true })
+bind("XF86AudioPlay", exec("playerctl play-pause"), { locked = true })
+bind("XF86AudioPause", exec("playerctl play-pause"), { locked = true })
+bind("XF86AudioNext", exec("playerctl next"), { locked = true })
+bind("XF86AudioPrev", exec("playerctl previous"), { locked = true })
+bind("XF86MonBrightnessUp", exec("brightnessctl s +5%"), { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", exec("brightnessctl s 5%-"), { locked = true, repeating = true })
