@@ -66,6 +66,7 @@ bind("SUPER + ALT + B", exec("pkill -x waybar || waybar"), { description = "Togg
 
 -- Window management
 bind("SUPER + Q", function() hl.dispatch(dsp.window.close()) end, { description = "Close active window" })
+bind("SUPER + SHIFT + Q", function() hl.dispatch(dsp.window.kill()) end, { description = "Force-kill active window process" })
 bind("SUPER + F", function() hl.dispatch(dsp.window.fullscreen({ mode = "maximized" })) end, { description = "Maximize window" })
 bind("SUPER + SHIFT + F", function() hl.dispatch(dsp.window.fullscreen({ mode = "fullscreen" })) end, { description = "Fullscreen window" })
 bind("SUPER + SPACE", function() hl.dispatch(dsp.window.float({ action = "toggle" })) end, { description = "Toggle floating" })
@@ -111,8 +112,8 @@ bind("SUPER + period", function() hl.dispatch(dsp.focus({ workspace = "e+1" })) 
 bind("SUPER + comma", function() hl.dispatch(dsp.focus({ workspace = "e-1" })) end)
 
 -- Mouse drag move / resize
-bind("SUPER + mouse:272", function() hl.dispatch(dsp.window.move()) end, { mouse = true })
-bind("SUPER + mouse:273", function() hl.dispatch(dsp.window.resize()) end, { mouse = true })
+bind("SUPER + mouse:272", dsp.window.drag(), { mouse = true })
+bind("SUPER + mouse:273", dsp.window.resize(), { mouse = true })
 
 -- Screenshots (region -> swappy editor, or direct clipboard)
 bind("Print", exec('grim -g "$(slurp)" - | swappy -f -'), { description = "Screenshot region (annotate)" })
