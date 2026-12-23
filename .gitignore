@@ -1,0 +1,32 @@
+# Generated color files (rebuilt automatically by wallust)
+wallust/colors-*
+**/wallust-hyprland.conf
+**/colors-waybar.css
+**/colors-rofi.rasi
+**/colors-wallust.css
+**/qml_color.json
+ghostty/wallust.conf
+
+# Runtime state, logs, and caches
+*.log
+*.swp
+*.swo
+*~
+.DS_Store
+__pycache__/
+*.pyc
+.initial_startup_done
+wallpaper_effects/
+
+# Backups created during migrations
+*.bak
+*.backup
+*-backup-*
+
+# Secrets / sensitive files (never commit these)
+*.key
+*.pem
+.env
+.env.*
+secrets/
+**/bookmarks
