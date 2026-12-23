@@ -1,7 +1,5 @@
-/* Self-contained Waybar stylesheet with dynamic Wallust colors
- * Uses live wallust output path until Phase 4 moves wallust targets to ~/.config/waybar/.
- */
-@import "../../.config/hypr/waybar/wallust/colors-waybar.css";
+/* Self-contained Waybar stylesheet with dynamic Wallust colors */
+@import "colors-waybar.css";
 
 * {
   font-family: "JetBrainsMono Nerd Font";

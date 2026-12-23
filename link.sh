@@ -21,13 +21,17 @@ fi
 
 # Format: "repo_relative_path:absolute_target_path"
 LINKS=(
-  # Components will be added incrementally as we build them, e.g.:
-  # "hypr:$HOME/.config/hypr"
-  # "waybar:$HOME/.config/waybar"
-  # "rofi:$HOME/.config/rofi"
-  # "kitty:$HOME/.config/kitty"
-  # "wallust:$HOME/.config/wallust"
-  # "swaync:$HOME/.config/swaync"
+  "hypr:$HOME/.config/hypr"
+  "waybar:$HOME/.config/waybar"
+  "rofi:$HOME/.config/rofi"
+  "swaync:$HOME/.config/swaync"
+  "kitty:$HOME/.config/kitty"
+  "wallust:$HOME/.config/wallust"
+  "wlogout:$HOME/.config/wlogout"
+  "quickshell:$HOME/.config/quickshell"
+  "nwg-dock-hyprland:$HOME/.config/nwg-dock-hyprland"
+  "yazi:$HOME/.config/yazi"
+  "Thunar/uca.xml:$HOME/.config/Thunar/uca.xml"
 )
 
 if [[ "${#LINKS[@]}" -eq 0 ]]; then

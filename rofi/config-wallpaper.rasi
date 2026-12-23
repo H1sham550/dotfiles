@@ -1,4 +1,4 @@
-/* ---- 💫 https://github.com/LinuxBeginnings 💫 ---- */
+/* Wallpaper picker */
 /* Main Config (wallpaper) */
 
 @import "~/.config/rofi/config.rasi"  

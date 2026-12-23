@@ -1,4 +1,4 @@
-// Self-contained Waybar configuration (no KoolDots Modules* includes)
+// Waybar configuration (~/.config/waybar/config.jsonc)
 // Symlinked to ~/.config/waybar/config.jsonc in Phase 4.
 {
   "layer": "top",

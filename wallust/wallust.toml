@@ -1,8 +1,5 @@
 # wallust.toml — Single unified color config (runs wallust ONCE per wallpaper change)
-#
-# Replaces KoolDots' split wallust.toml + wallust-kitty.toml.
-# Targets currently point to active paths so this works immediately with your live desktop;
-# we'll move waybar/rofi/kitty targets to ~/.config/<app>/ as we migrate each component.
+# Standard XDG targets across every app in ~/dotfiles/.
 
 backend = "fastresize"
 color_space = "labmixed"
@@ -11,16 +8,16 @@ threshold = 11
 
 [templates]
 hypr.template = 'colors-hyprland.conf'
-hypr.target = '~/.config/hypr/wallust/wallust-hyprland.conf'
+hypr.target = '~/.config/wallust/wallust-hyprland.conf'
 
 waybar.template = 'colors-waybar.css'
-waybar.target = '~/.config/hypr/waybar/wallust/colors-waybar.css'
+waybar.target = '~/.config/waybar/colors-waybar.css'
 
 rofi.template = 'colors-rofi.rasi'
-rofi.target = '~/.config/hypr/rofi/wallust/colors-rofi.rasi'
+rofi.target = '~/.config/rofi/wallust/colors-rofi.rasi'
 
 kitty.template = 'colors-kitty.conf'
-kitty.target = '~/.config/hypr/UserConfigs/kitty-themes/01-Wallust.conf'
+kitty.target = '~/.config/kitty/wallust.conf'
 
 swaync.template = 'colors-swaync.css'
 swaync.target = '~/.config/swaync/wallust/colors-wallust.css'

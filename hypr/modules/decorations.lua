@@ -18,7 +18,7 @@ local function read_wallust_colors(path)
   return colors
 end
 
-local wallust = read_wallust_colors(home .. "/.config/hypr/wallust/wallust-hyprland.conf")
+local wallust = read_wallust_colors(home .. "/.config/wallust/wallust-hyprland.conf")
 local active_col = wallust.color12 or "rgba(8db4ffff)"
 local inactive_col = wallust.color10 or "rgba(5f6578ff)"
 

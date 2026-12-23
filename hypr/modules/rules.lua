@@ -12,7 +12,7 @@ local function lrule(rule)
   end
 end
 
--- Dropdown terminal (replaces KoolDots' 27 KB Dropterminal.sh)
+-- Dropdown terminal (native Hyprland special workspace)
 wrule({
   name = "dropdown-terminal",
   match = { class = "^(kitty-dropterm)$" },

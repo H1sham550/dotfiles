@@ -4,7 +4,7 @@
 # Supports:
 #   - Static images & GIFs via awww (smooth transition)
 #   - Videos (.mp4/.mkv/.webm) via mpvpaper (auto-pauses on fullscreen)
-#   - Single-pass wallust run (replaces KoolDots' slow double-run + sleeps)
+#   - Single-pass wallust run
 #
 # Usage:
 #   wallpaper.sh                 Open rofi picker
@@ -18,7 +18,7 @@ WALLUST_DIR="$HOME/dotfiles/wallust"
 WALLUST_CFG="$WALLUST_DIR/wallust.toml"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hypr"
 CURRENT_LINK="$STATE_DIR/current_wallpaper"
-ROFI_CFG="$HOME/.config/hypr/rofi/config-wallpaper.rasi"
+ROFI_CFG="$HOME/.config/rofi/config-wallpaper.rasi"
 
 # Smooth, snappy awww transition
 TRANSITION_ARGS=(
@@ -27,7 +27,7 @@ TRANSITION_ARGS=(
   --transition-fps 60
 )
 
-mkdir -p "$STATE_DIR" "$HOME/.config/swaync/wallust"
+mkdir -p "$STATE_DIR" "$HOME/.config/rofi/wallust" "$HOME/.config/swaync/wallust" "$HOME/.config/nwg-dock-hyprland/wallust"
 
 is_video() {
   case "${1,,}" in
@@ -85,7 +85,7 @@ apply_colors_and_reload() {
     # Update Hyprland border colors immediately without a full config reload
     hyprctl eval '
       local home = os.getenv("HOME") or ""
-      local f = io.open(home .. "/.config/hypr/wallust/wallust-hyprland.conf", "r")
+      local f = io.open(home .. "/.config/wallust/wallust-hyprland.conf", "r")
       if f then
         local c = {}
         for line in f:lines() do

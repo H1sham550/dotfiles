@@ -16,8 +16,8 @@ local function start_apps()
     "nm-applet",
     "blueman-applet",
 
-    -- Waybar (explicit paths until we migrate waybar config into ~/.config/waybar in Phase 4)
-    "waybar -c $HOME/.config/hypr/waybar/config -s $HOME/.config/hypr/waybar/style.css",
+    -- Waybar (reads standard ~/.config/waybar/config.jsonc & style.css)
+    "waybar",
 
     -- Quickshell desktop overview (SUPER+A)
     'qs --log-rules "qt.qpa.wayland.textinput.warning=false" -c overview',

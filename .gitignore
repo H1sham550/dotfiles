@@ -5,6 +5,7 @@ wallust/colors-*
 **/colors-rofi.rasi
 **/colors-wallust.css
 **/qml_color.json
+kitty/wallust.conf
 ghostty/wallust.conf
 
 # Runtime state, logs, and caches

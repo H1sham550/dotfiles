@@ -1,8 +1,8 @@
-/* ----------- 💫 https://github.com/LinuxBeginnings 💫 -------- */
+/* wlogout style (wallust-themed) */
 /* wallust-wlogout */
 
 /* Importing wallust colors */
-@import '../../.config/hypr/waybar/wallust/colors-waybar.css';
+@import '../waybar/colors-waybar.css';
 
 window {
     font-size: 24pt;
