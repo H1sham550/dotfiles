@@ -1,0 +1,5 @@
+/* Rofi main configuration — symlinked to ~/.config/rofi/config.rasi in Phase 4 */
+
+@import "~/.config/rofi/0-shared-fonts.rasi"
+@import "~/.config/rofi/00-terminal.rasi"
+@theme "~/.config/rofi/theme.rasi"
