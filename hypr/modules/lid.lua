@@ -1,13 +1,13 @@
 -- Laptop lid / clamshell handler with live toggle support
 --
 -- State file: ~/.local/state/hypr/clamshell_enabled
---   "1" (default when file exists with 1) = stay awake with lid closed IF an external monitor is attached
---   "0" (or missing)                      = always suspend on lid close
+--   "1" = stay awake with lid closed IF an external monitor is connected
+--   "0" (or missing) = always suspend on lid close
 --
--- Toggle anytime with SUPER+ALT+L (runs ~/dotfiles/scripts/toggle-clamshell.sh).
+-- Toggle anytime with SUPER+ALT+L or the Waybar clamshell pill.
 
 local home = os.getenv("HOME") or ""
-local state_file = home .. "/.local/state/hypr/clamshell_enabled"
+local state_file = (os.getenv("XDG_STATE_HOME") or (home .. "/.local/state")) .. "/hypr/clamshell_enabled"
 
 local function clamshell_enabled()
   local f = io.open(state_file, "r")
@@ -19,16 +19,15 @@ local function clamshell_enabled()
   return content == "1"
 end
 
+-- Uses native in-process hl.get_monitors() (never call `hyprctl` inside a Hyprland
+-- Lua handler — that deadlocks Hyprland's IPC socket for 5s and returns empty!).
 local function has_external_monitor()
-  local p = io.popen("hyprctl monitors all -j 2>/dev/null")
-  if not p then
+  local ok, mons = pcall(hl.get_monitors)
+  if not ok or type(mons) ~= "table" then
     return false
   end
-  local out = p:read("*a") or ""
-  p:close()
-  -- Look for any monitor name other than eDP-1
-  for name in out:gmatch('"name"%s*:%s*"([^"]+)"') do
-    if name ~= "eDP-1" then
+  for _, m in ipairs(mons) do
+    if m.name and m.name ~= "eDP-1" then
       return true
     end
   end
@@ -46,9 +45,9 @@ end, { locked = true })
 hl.bind("switch:off:Lid Switch", function()
   hl.monitor({
     output = "eDP-1",
-    mode = "1920x1080@144",
-    position = "0x0",
-    scale = "1",
     disabled = false,
+    mode = "1920x1080@144",
+    position = "auto-right",
+    scale = "1",
   })
 end, { locked = true })

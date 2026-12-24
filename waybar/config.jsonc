@@ -30,8 +30,6 @@
     "backlight",
     "battery",
     "pulseaudio",
-    "network",
-    "bluetooth",
     "custom/powerprofile",
     "custom/notify",
     "custom/power"
@@ -158,25 +156,6 @@
     "on-click-right": "pamixer -t",
     "on-scroll-up": "pamixer -i 5",
     "on-scroll-down": "pamixer -d 5"
-  },
-
-  "network": {
-    "format-wifi": "󰤨",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰤭",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) — {ipaddr}\nLeft-click: Wi-Fi menu · Right-click: Connection Editor",
-    "tooltip-format-ethernet": "{ifname} — {ipaddr}\nLeft-click: Wi-Fi menu · Right-click: Connection Editor",
-    "on-click": "$HOME/dotfiles/scripts/wifi-menu.sh",
-    "on-click-right": "nm-connection-editor"
-  },
-
-  "bluetooth": {
-    "format": "󰂯",
-    "format-disabled": "󰂲",
-    "format-connected": "󰂱 {num_connections}",
-    "tooltip-format-connected": "{device_enumerate}",
-    "tooltip-format-enumerate-connected": "{device_alias}",
-    "on-click": "blueman-manager"
   },
 
   "custom/powerprofile": {

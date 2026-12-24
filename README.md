@@ -30,8 +30,7 @@ dotfiles/
 │   ├── ocr.sh                # Region OCR to clipboard via tesseract (SUPER + SHIFT + O)
 │   ├── osd.sh                # Volume & brightness progress OSD notifications
 │   ├── toggle-clamshell.sh   # Toggle lid close behavior (stay awake docked vs always sleep)
-│   ├── wallpaper.sh          # Fast single-pass awww (img/GIF) + mpvpaper (video) + wallust switcher
-│   └── wifi-menu.sh          # Toggle Wi-Fi, scan & connect via nmcli + rofi (Waybar)
+│   └── wallpaper.sh          # Fast single-pass awww (img/GIF) + mpvpaper (video) + wallust switcher
 └── link.sh               # Symlink manager (with --dry-run & automatic backups)
 ```
 

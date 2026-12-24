@@ -31,8 +31,6 @@ tooltip {
 #backlight,
 #battery,
 #pulseaudio,
-#network,
-#bluetooth,
 #custom-powerprofile,
 #custom-notify,
 #custom-power {
@@ -122,8 +120,6 @@ tooltip {
 #custom-notify:hover,
 #custom-clamshell:hover,
 #custom-powerprofile:hover,
-#bluetooth:hover,
-#network:hover,
 #pulseaudio:hover {
   background: alpha(@color12, 0.25);
 }
